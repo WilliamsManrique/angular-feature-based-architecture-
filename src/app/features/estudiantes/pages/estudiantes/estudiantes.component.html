@@ -1,0 +1,233 @@
+<div class="container">
+
+  <h2>CRUD DE ESTUDIANTES</h2>
+
+  <form [formGroup]="estudianteForm"
+        (ngSubmit)="guardarEstudiante()">
+
+    <!-- NOMBRE -->
+    <div class="grupo">
+
+      <label>Nombre</label>
+
+      <input
+        type="text"
+        formControlName="nombre"
+        [class.invalid]="campoInvalido('nombre')"
+        [class.valid]="campoValido('nombre')"
+      >
+
+      <small *ngIf="campoInvalido('nombre')">
+
+        <span *ngIf="estudianteForm.get('nombre')?.errors?.['required']">
+          El nombre es obligatorio
+        </span>
+
+        <span *ngIf="estudianteForm.get('nombre')?.errors?.['minlength']">
+          Mínimo 3 caracteres
+        </span>
+
+      </small>
+
+    </div>
+
+    <!-- APELLIDO -->
+    <div class="grupo">
+
+      <label>Apellido</label>
+
+      <input
+        type="text"
+        formControlName="apellido"
+        [class.invalid]="campoInvalido('apellido')"
+        [class.valid]="campoValido('apellido')"
+      >
+
+      <small *ngIf="campoInvalido('apellido')">
+        El apellido es obligatorio
+      </small>
+
+    </div>
+
+    <!-- CORREO -->
+    <div class="grupo">
+
+      <label>Correo</label>
+
+      <input
+        type="email"
+        formControlName="correo"
+        [class.invalid]="campoInvalido('correo')"
+        [class.valid]="campoValido('correo')"
+      >
+
+      <small *ngIf="campoInvalido('correo')">
+
+        <span *ngIf="estudianteForm.get('correo')?.errors?.['required']">
+          El correo es obligatorio
+        </span>
+
+        <span *ngIf="estudianteForm.get('correo')?.errors?.['email']">
+          Correo inválido
+        </span>
+
+      </small>
+
+    </div>
+
+    <!-- TELEFONO -->
+    <div class="grupo">
+
+      <label>Teléfono</label>
+
+      <input
+        type="text"
+        formControlName="telefono"
+        [class.invalid]="campoInvalido('telefono')"
+        [class.valid]="campoValido('telefono')"
+      >
+
+      <small *ngIf="campoInvalido('telefono')">
+        Debe tener 9 números
+      </small>
+
+    </div>
+
+    <!-- EDAD -->
+    <div class="grupo">
+
+      <label>Edad</label>
+
+      <input
+        type="number"
+        formControlName="edad"
+        [class.invalid]="campoInvalido('edad')"
+        [class.valid]="campoValido('edad')"
+      >
+
+      <small *ngIf="campoInvalido('edad')">
+
+        <span *ngIf="estudianteForm.get('edad')?.errors?.['required']">
+          La edad es obligatoria
+        </span>
+
+        <span *ngIf="estudianteForm.get('edad')?.errors?.['min']">
+          Edad mínima 16
+        </span>
+
+        <span *ngIf="estudianteForm.get('edad')?.errors?.['max']">
+          Edad máxima 60
+        </span>
+
+      </small>
+
+    </div>
+
+    <!-- CARRERA -->
+    <div class="grupo">
+
+      <label>Carrera</label>
+
+      <input
+        type="text"
+        formControlName="carrera"
+        [class.invalid]="campoInvalido('carrera')"
+        [class.valid]="campoValido('carrera')"
+      >
+
+      <small *ngIf="campoInvalido('carrera')">
+        La carrera es obligatoria
+      </small>
+
+    </div>
+
+    <!-- CODIGO -->
+    <div class="grupo">
+
+      <label>Código</label>
+
+      <input
+        type="text"
+        formControlName="codigo"
+        [class.invalid]="campoInvalido('codigo')"
+        [class.valid]="campoValido('codigo')"
+      >
+
+      <small *ngIf="campoInvalido('codigo')">
+        Mínimo 5 caracteres
+      </small>
+
+    </div>
+
+    <!-- DIRECCION -->
+    <div class="grupo">
+
+      <label>Dirección</label>
+
+      <input
+        type="text"
+        formControlName="direccion"
+        [class.invalid]="campoInvalido('direccion')"
+        [class.valid]="campoValido('direccion')"
+      >
+
+      <small *ngIf="campoInvalido('direccion')">
+        Mínimo 5 caracteres
+      </small>
+
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="estudianteForm.invalid">
+
+      {{ editando ? 'Actualizar' : 'Guardar' }}
+
+    </button>
+
+  </form>
+
+  <hr>
+
+  <h3>Lista de Estudiantes</h3>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Correo</th>
+        <th>Carrera</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let estudiante of estudiantes; let i = index">
+
+        <td>{{ estudiante.nombre }}</td>
+        <td>{{ estudiante.apellido }}</td>
+        <td>{{ estudiante.correo }}</td>
+        <td>{{ estudiante.carrera }}</td>
+
+        <td>
+
+          <button (click)="editarEstudiante(i)">
+            Editar
+          </button>
+
+          <button (click)="eliminarEstudiante(i)">
+            Eliminar
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
